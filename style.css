@@ -273,6 +273,7 @@ body.auth-bg{background:
 .opt.bad{border-color:#d9534f;background:#fdecea}
 .qbar{position:sticky;bottom:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);margin-top:16px}
 .qbar .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.stage{margin:6px 0 0;color:var(--muted-2);font-size:13.5px;font-weight:600}
 .qnote{font-size:13.5px;color:var(--muted-2);font-weight:600}
 .result{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow);margin:18px 0 0;flex-wrap:wrap}
 .result.pass{border-color:#b9ded3;background:linear-gradient(180deg,#f2fbf7,#fff)}
@@ -314,7 +315,8 @@ body.auth-bg{background:
   .pb-user .nm{max-width:6em}
   .qbar{bottom:66px}
   .qbar .wrap{flex-direction:column;align-items:stretch;gap:6px}
-  .qnote{text-align:center}
+  .stage{margin:6px 0 0;color:var(--muted-2);font-size:13.5px;font-weight:600}
+.qnote{text-align:center}
   #tbl{display:none}
   #cards{display:block}
   .a-stat b{font-size:19px}
