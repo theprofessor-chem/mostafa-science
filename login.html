@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>الدخول | مستر مصطفى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body class="auth-bg">
+<div class="previewbar"><div class="wrap"><span>نسخة معاينة · الحسابات هنا تجريبية لحد ما تتربط قاعدة البيانات</span><a href="index.html">الرئيسية</a></div></div>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#c08a2b"/><g fill="none" stroke="#16232e" stroke-width="2.1" stroke-linecap="round"><ellipse cx="20" cy="20" rx="13.5" ry="5.6"/><ellipse cx="20" cy="20" rx="13.5" ry="5.6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="13.5" ry="5.6" transform="rotate(120 20 20)"/></g><circle cx="20" cy="20" r="2.7" fill="#16232e"/></svg><span class="tx"><span>مستر مصطفى</span><span class="mark-sub">علوم · المرحلة الإعدادية</span></span></a></div></header>
+
+<main class="auth">
+  <div class="auth-h">
+    <span class="tag"><i></i>علوم · أولى إعدادي</span>
+    <h1>أهلاً بيك في منصة مستر مصطفى</h1>
+    <p>ادخل بحسابك عشان تشوف الفيديوهات والمذكرات والواجبات والامتحانات.</p>
+  </div>
+
+  <div class="acard">
+    <div id="msg" class="msg"></div>
+
+    <form id="loginForm" autocomplete="on">
+      <h2 class="cardh">دخول الطلاب</h2>
+      <p class="cardsub">اكتب اسم المستخدم وكلمة المرور اللي الأستاذ اداهملك.</p>
+      <div class="fld"><label for="u">اسم المستخدم</label><input id="u" name="username" type="text" autocomplete="username" required></div>
+      <div class="fld"><label for="p">كلمة المرور</label><input id="p" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn submit" type="submit">دخول</button>
+      <div class="acts">
+        <button class="newbtn" type="button" id="quickStudent">دخول كطالب (تجريبي)</button>
+        <button class="newbtn" type="button" id="quickAdmin">دخول كأستاذ (تجريبي)</button>
+      </div>
+    </form>
+
+    <form id="signupForm" autocomplete="on" hidden>
+      <h2 class="cardh">حساب جديد</h2>
+      <p class="cardsub">املا البيانات مرة واحدة، وبعدها ادخل باسم المستخدم وكلمة المرور.</p>
+      <div class="fld"><label for="s-name">الاسم</label><input id="s-name" type="text" required></div>
+      <div class="fld"><label for="s-u">اسم المستخدم</label><input id="s-u" type="text" autocomplete="username" required><p class="hint">حروف وأرقام إنجليزي، من غير مسافات.</p></div>
+      <div class="fld"><label for="s-phone">رقم الموبايل</label><input id="s-phone" type="tel" inputmode="numeric" required><p class="hint">من غير كود الدولة.</p></div>
+      <div class="fld"><label for="s-guardian">رقم واتساب ولي الأمر</label><input id="s-guardian" type="tel" inputmode="numeric" required></div>
+      <div class="fld"><label for="s-p">كلمة المرور</label><input id="s-p" type="password" autocomplete="new-password" required><p class="hint">٤ حروف أو أرقام على الأقل.</p></div>
+      <button class="btn submit" type="submit">إنشاء الحساب</button>
+      <button class="newbtn" type="button" id="toLogin">عندي حساب — دخول</button>
+    </form>
+
+    <button class="newbtn" type="button" id="toSignup" hidden>معنديش حساب — أعمل حساب جديد</button>
+
+    <p class="demonote"><b>نسخة معاينة:</b> الحسابات هنا تجريبية ومحفوظة على الجهاز بس. أي اسم مستخدم وكلمة مرور (٤ حروف على الأقل) هتدخلك كطالب، واسم المستخدم <b>mostafa</b> هيدخلك كأستاذ على لوحة النتائج.</p>
+  </div>
+</main>
+
+<footer><div class="wrap"><span class="fbrand">مستر مصطفى · مصطفى الرفاعي</span><span>علوم المرحلة الإعدادية · جميع الحقوق محفوظة</span></div></footer>
+
+<script>
+(function(){
+  var KEY='mm_session';
+  var params=new URLSearchParams(location.search);
+  var next=params.get('next')||'index.html';
+  var msg=document.getElementById('msg');
+  var loginForm=document.getElementById('loginForm');
+  var signupForm=document.getElementById('signupForm');
+  var toSignup=document.getElementById('toSignup');
+  function show(k,t){msg.className='msg '+k;msg.textContent=t}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function go(){location.replace(next)}
+
+  toSignup.onclick=function(){loginForm.hidden=true;toSignup.hidden=true;signupForm.hidden=false;show('','')};
+  document.getElementById('toLogin').onclick=function(){signupForm.hidden=true;loginForm.hidden=false;toSignup.hidden=false};
+
+  loginForm.onsubmit=function(e){
+    e.preventDefault();
+    var u=document.getElementById('u').value.trim();
+    var p=document.getElementById('p').value;
+    if(u.length<3){show('err','اكتب اسم المستخدم.');return}
+    if(p.length<4){show('err','كلمة المرور ٤ حروف على الأقل.');return}
+    var isAdmin=/^(mostafa|admin|mostafa-elrefey)$/i.test(u);
+    save({username:u, name:isAdmin?'مستر مصطفى':u, role:isAdmin?'admin':'student', at:new Date().toISOString()});
+    if(isAdmin){location.replace('admin.html');return}
+    go();
+  };
+
+  signupForm.onsubmit=function(e){
+    e.preventDefault();
+    var name=document.getElementById('s-name').value.trim();
+    var u=document.getElementById('s-u').value.trim();
+    var phone=document.getElementById('s-phone').value.trim();
+    var guardian=document.getElementById('s-guardian').value.trim();
+    var p=document.getElementById('s-p').value;
+    if(name.length<2){show('err','اكتب اسمك.');return}
+    if(!/^[A-Za-z0-9._-]{3,}$/.test(u)){show('err','اسم المستخدم حروف وأرقام إنجليزي من غير مسافات، ٣ حروف على الأقل.');return}
+    if(phone.replace(/\D/g,'').length<10){show('err','رقم الموبايل مش مظبوط.');return}
+    if(guardian.replace(/\D/g,'').length<10){show('err','رقم ولي الأمر مش مظبوط.');return}
+    if(p.length<4){show('err','كلمة المرور ٤ حروف على الأقل.');return}
+    save({username:u, name:name, role:'student', phone:phone, guardian:guardian, at:new Date().toISOString()});
+    go();
+  };
+
+  document.getElementById('quickStudent').onclick=function(){
+    save({username:'student', name:'طالب تجريبي', role:'student', at:new Date().toISOString()});
+    go();
+  };
+  document.getElementById('quickAdmin').onclick=function(){
+    save({username:'mostafa', name:'مستر مصطفى', role:'admin', at:new Date().toISOString()});
+    location.replace('admin.html');
+  };
+})();
+</script>
+</body></html>
