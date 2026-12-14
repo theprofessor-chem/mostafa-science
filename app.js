@@ -1,3 +1,12 @@
+(function(){
+  var C=window.MM_CONFIG; if(!C) return;
+  function put(k,v){ if(!v) return; Array.prototype.forEach.call(document.querySelectorAll('[data-cfg="'+k+'"]'),function(el){el.textContent=v}); }
+  function ready(){
+    put('brand',C.brand); put('teacher',C.teacher); put('sub',C.sub); put('tag',C.tag); put('stage',C.stage);
+    if(C.brand){ document.title=document.title.replace(/مستر مصطفى/g,C.brand); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ready); else ready();
+})();
 /* مستر مصطفى — shell renderer (preview build)
    Reads window.PROF from data.js and fills the shell pages. Single track:
    علوم · أولى إعدادي · منهج عربي. */
@@ -58,7 +67,7 @@
     else{
       var tt=$('ch-title'),ss=$('ch-sec');
       if(tt)tt.textContent=c.title;
-      if(ss)ss.textContent=NAMES[s2];
+      if(ss)ss.textContent=NAMES[s2]+' · أولى إعدادي · الترم الأول';
       document.title=c.title+' | '+NAMES[s2]+' | مستر مصطفى';
       var bk=$('ch-back');if(bk){bk.setAttribute('href',s2+'.html');bk.textContent='← كل الوحدات'}
       var list=items(s2,id);
